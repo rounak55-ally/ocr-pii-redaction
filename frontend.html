@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDDP - Detect Sensitive Data With AI Accuracy</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f0f8f0;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Navbar Styles */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: #1a1a2e;
+      color: white;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+
+    .logo img {
+      width: 40px;
+      height: 40px;
+      border-radius: 40px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #4dabf7;
+    }
+
+    .login-btn {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color 0.3s;
+    }
+
+    .login-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: white;
+      margin: 3px 0;
+      transition: 0.3s;
+      border-radius: 2px;
+    }
+
+    /* Full Screen Mobile Navigation */
+    .mobile-nav-full {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: #1a1a2e;
+      z-index: 999;
+      transform: translateY(-100%);
+      transition: transform 0.4s ease-in-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-nav-full.active {
+      transform: translateY(0);
+    }
+
+    .mobile-nav-content {
+      width: 100%;
+      max-width: 500px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .mobile-nav-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #374151;
+    }
+
+    .mobile-nav-header .logo {
+      font-size: 2rem;
+    }
+
+    .close-menu {
+      color: white;
+      font-size: 2.5rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.3s;
+    }
+
+    .close-menu:hover {
+      color: #4dabf7;
+    }
+
+    .mobile-nav-links {
+      list-style: none;
+      margin-bottom: 3rem;
+    }
+
+    .mobile-nav-links li {
+      margin: 2rem 0;
+    }
+
+    .mobile-nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 2rem;
+      font-weight: 600;
+      transition: all 0.3s;
+      display: block;
+      padding: 1rem 0;
+      border-radius: 8px;
+    }
+
+    .mobile-nav-links a:hover {
+      color: #4dabf7;
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateX(10px);
+    }
+
+    .mobile-auth-full {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .mobile-auth-full .login-btn {
+      width: 100%;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      border-radius: 8px;
+    }
+
+    /* Hamburger Animation when menu is open */
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -6px);
+    }
+
+    /* Prevent body scroll when menu is open */
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8rem 2rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-text {
+      flex: 1;
+      max-width: 500px;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      color: #1a1a2e;
+      line-height: 1.2;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      color: #4b5563;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+
+    .btn-primary:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #2563eb;
+      border: 2px solid #2563eb;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+      background-color: #2563eb;
+      color: white;
+    }
+
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      max-height: 400px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Features Section */
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      padding: 4rem 2rem;
+      background-color: white;
+    }
+
+    .feature {
+      text-align: center;
+      max-width: 200px;
+    }
+
+    .feature span {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .feature p {
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    /* How it Works Section */
+    .how {
+      padding: 5rem 2rem;
+      text-align: center;
+      background-color: #f0f8f0;
+    }
+
+    .how h2 {
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      color: #1a1a2e;
+    }
+
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .step {
+      text-align: center;
+      flex: 1;
+    }
+
+    .step span {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .step p {
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    /* Testimonials Section */
+    .testimonials {
+      padding: 5rem 2rem;
+      background-color: white;
+    }
+
+    .testimonials h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      color: #1a1a2e;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: #d9dce3;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card p {
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      color: #4b5563;
+    }
+
+    .card h4 {
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 0.5rem;
+    }
+
+    .card small {
+      color: #6b7280;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #1a1a2e;
+      color: white;
+      padding: 3rem 2rem 1rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto 2rem;
+    }
+
+    .footer h3, .footer h4 {
+      margin-bottom: 1rem;
+    }
+
+    .footer p {
+      color: #d1d5db;
+      line-height: 1.6;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer a {
+      color: #d1d5db;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer a:hover {
+      color: #4dabf7;
+    }
+
+    .socials {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .socials a {
+      font-size: 1.5rem;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid #374151;
+      color: #9ca3af;
+    }
+
+    /* Upload Page Styles */
+    .upload-page {
+      display: none;
+      min-height: 100vh;
+      padding-top: 80px;
+    }
+
+    .upload-container {
+      display: flex;
+      min-height: calc(100vh - 80px);
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: #1a1a2e;
+      color: white;
+      padding: 2rem 1rem;
+      position: fixed;
+      height: calc(100vh - 80px);
+      overflow-y: auto;
+    }
+
+    .sidebar h3 {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #374151;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+    }
+
+    .sidebar-menu li {
+      margin-bottom: 0.5rem;
+    }
+
+    .sidebar-menu a {
+      color: #d1d5db;
+      text-decoration: none;
+      display: block;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      transition: all 0.3s;
+    }
+
+    .sidebar-menu a:hover, .sidebar-menu a.active {
+      background-color: #2563eb;
+      color: white;
+    }
+
+    .sidebar-menu i {
+      margin-right: 10px;
+      width: 20px;
+      text-align: center;
+    }
+
+    .main-content {
+      flex: 1;
+      margin-left: 250px;
+      padding: 2rem;
+      background-color: #f8fafc;
+    }
+
+    .upload-area {
+      background-color: white;
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      margin-bottom: 2rem;
+    }
+
+    .upload-area h2 {
+      margin-bottom: 1rem;
+      color: #1a1a2e;
+    }
+
+    .upload-area p {
+      color: #6b7280;
+      margin-bottom: 2rem;
+    }
+
+    .upload-box {
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      margin: 0 auto 2rem;
+      max-width: 600px;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .upload-box:hover {
+      border-color: #2563eb;
+      background-color: #f8fafc;
+    }
+
+    .upload-box i {
+      font-size: 3rem;
+      color: #2563eb;
+      margin-bottom: 1rem;
+    }
+
+    .upload-box h3 {
+      margin-bottom: 0.5rem;
+      color: #1a1a2e;
+    }
+
+    .upload-box p {
+      color: #6b7280;
+      margin-bottom: 1rem;
+    }
+
+    .file-types {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .file-type {
+      background-color: #f1f5f9;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    .upload-btn {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+
+    .upload-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .recent-uploads {
+      background-color: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .recent-uploads h3 {
+      margin-bottom: 1.5rem;
+      color: #1a1a2e;
+    }
+
+    .upload-list {
+      list-style: none;
+    }
+
+    .upload-item {
+      display: flex;
+      align-items: center;
+      padding: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .upload-item:last-child {
+      border-bottom: none;
+    }
+
+    .upload-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background-color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 1rem;
+      color: #475569;
+    }
+
+    .upload-details {
+      flex: 1;
+    }
+
+    .upload-details h4 {
+      margin-bottom: 0.25rem;
+      color: #1a1a2e;
+    }
+
+    .upload-details p {
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    .upload-status {
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .status-completed {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+
+    .status-processing {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-failed {
+      background-color: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 3rem;
+      }
+      
+      .hero-text {
+        max-width: 100%;
+      }
+      
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* Hide desktop nav, show hamburger */
+      .nav-links {
+        display: none;
+      }
+      
+      .hamburger {
+        display: flex;
+      }
+
+      .features {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .steps {
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn-primary, .btn-secondary {
+        width: 100%;
+        max-width: 300px;
+      }
+
+      /* Upload page responsive */
+      .sidebar {
+        width: 200px;
+      }
+
+      .main-content {
+        margin-left: 200px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .upload-container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        position: static;
+        height: auto;
+      }
+
+      .main-content {
+        margin-left: 0;
+      }
+
+      .file-types {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (min-width: 769px) {
+      .mobile-nav-full {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .navbar {
+        padding: 1rem;
+      }
+
+      .hero {
+        padding: 6rem 1rem 3rem;
+      }
+
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+
+      .hero-text p {
+        font-size: 1rem;
+      }
+
+      .features, .how, .testimonials {
+        padding: 3rem 1rem;
+      }
+
+      .how h2, .testimonials h2 {
+        font-size: 2rem;
+      }
+
+      .mobile-nav-content {
+        padding: 1.5rem;
+      }
+      
+      .mobile-nav-links a {
+        font-size: 1.5rem;
+      }
+      
+      .mobile-nav-header .logo {
+        font-size: 1.5rem;
+      }
+      
+      .close-menu {
+        font-size: 2rem;
+      }
+
+      .footer {
+        padding: 2rem 1rem 1rem;
+      }
+
+      .upload-area {
+        padding: 2rem 1rem;
+      }
+
+      .upload-box {
+        padding: 2rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img style="border-radius: 40px;" src="https://tse1.mm.bing.net/th/id/OIP.8yuyy2y64MWPM6FOiGCUmAHaD4?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Logo">
+      <span>SDDP</span>
+    </div>
+    
+    <!-- Desktop Navigation -->
+    <nav class="nav-links">
+      <a href="#">HOME</a>
+      <a href="#">FUNCTION</a>
+      <a href="#">BLOG</a>
+      <a href="#">CONTACTS</a>
+      <button class="login-btn">LOGIN / SIGNUP</button>
+    </nav>
+
+    <!-- Mobile Hamburger -->
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <!-- Full Screen Mobile Navigation -->
+  <nav class="mobile-nav-full">
+    <div class="mobile-nav-content">
+      <div class="mobile-nav-header">
+        <div class="logo">SDDP</div>
+        <div class="close-menu">
+          <span>&times;</span>
+        </div>
+      </div>
+      <ul class="mobile-nav-links">
+        <li><a href="#">HOME</a></li>
+        <li><a href="#">FUNCTION</a></li>
+        <li><a href="#">BLOG</a></li>
+        <li><a href="#">CONTACTS</a></li>
+      </ul>
+      <div class="mobile-auth-full">
+        <button class="login-btn">LOGIN / SIGNUP</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Landing Page Content -->
+  <div id="landing-page">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Detect Sensitive Data With AI Accuracy</h1>
+        <p>Upload videos or images and let our AI and community analyze them.</p>
+        <div class="hero-buttons">
+          <button class="btn-primary" id="try-now-btn">Try Now</button>
+          <button class="btn-secondary">Learn more</button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://png.pngtree.com/thumb_back/fh260/background/20241015/pngtree-a-hacker-in-a-hoodie-sitting-at-a-laptop-with-hologram-image_16394239.jpg" alt="AI Hacker">
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+      <div class="feature">
+        <span>💨</span>
+        <p>Fast Detection</p>
+      </div>
+      <div class="feature">
+        <span>📊</span>
+        <p>80% Accuracy</p>
+      </div>
+      <div class="feature">
+        <span>🔒</span>
+        <p>Secure & Private</p>
+      </div>
+    </section>
+
+    <!-- How it Works -->
+    <section class="how">
+      <h2>How it Works</h2>
+      <div class="steps">
+        <div class="step">
+          <span>⬆️</span>
+          <p>Upload</p>
+        </div>
+        <div class="step">
+          <span>🧠</span>
+          <p>AI Analysis</p>
+        </div>
+        <div class="step">
+          <span>✅</span>
+          <p>Result</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+      <h2>What Our Users Say</h2>
+      <div class="cards">
+        <div class="card">
+          <p>“SDDP has revolutionized our data security approach. Reduced breaches by 95%.”</p>
+          <h4>Yash</h4>
+          <small>Security Manager</small>
+        </div>
+        <div class="card">
+          <p>“Maintain HIPAA compliance effortlessly with SDDP’s real-time monitoring.”</p>
+          <h4>Uikey</h4>
+          <small>IT Director</small>
+        </div>
+        <div class="card">
+          <p>“Saves countless hours of manual review. Regulatory compliance made easy.”</p>
+          <h4>Abhishek</h4>
+          <small>Compliance Officer</small>
+        </div>
+        <div class="card">
+          <p>“Protected us from a major data exposure. Investment paid itself in a month.”</p>
+          <h4>Vijay</h4>
+          <small>CEO</small>
+        </div>
+        <div class="card">
+          <p>“Intuitive interface with powerful detection capabilities. Peace of mind.”</p>
+          <h4>Vaisnav</h4>
+          <small>Data Protection Officer</small>
+        </div>
+        <div class="card">
+          <p>“Scales with our needs. Enterprise-level protection without complexity.”</p>
+          <h4>Aman</h4>
+          <small>CTO</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-top">
+        <div>
+          <h3>DeepScan AI</h3>
+          <p>Empowering trust in digital media through AI-based deepfake detection.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Help Center</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Follow Us</h4>
+          <div class="socials">
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <p class="footer-bottom">© 2025 DeepScan AI. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- Upload Page -->
+  <div id="upload-page" class="upload-page">
+    <div class="upload-container">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <h3>SDDP Dashboard</h3>
+        <ul class="sidebar-menu">
+          <li><a href="#" class="active"><i class="fas fa-upload"></i> Upload</a></li>
+          <li><a href="#"><i class="fas fa-history"></i> History</a></li>
+          <li><a href="#"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+          <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+          <li><a href="#"><i class="fas fa-question-circle"></i> Help</a></li>
+          <li><a href="#" id="back-to-home"><i class="fas fa-arrow-left"></i> Back to Home</a></li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="upload-area">
+          <h2>Upload Files for Analysis</h2>
+          <p>Upload images, videos, or documents to detect sensitive data with AI accuracy</p>
+          
+          <div class="upload-box" id="drop-zone">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h3>Drag & Drop Files Here</h3>
+            <p>or click to browse files</p>
+            <div class="file-types">
+              <span class="file-type">JPG, PNG</span>
+              <span class="file-type">MP4, MOV</span>
+              <span class="file-type">PDF, DOC</span>
+            </div>
+            <input type="file" id="file-input" multiple style="display: none;">
+            <button class="upload-btn" id="browse-btn">Browse Files</button>
+          </div>
+          
+          <p>Files are securely processed and deleted after analysis</p>
+        </div>
+
+        <div class="recent-uploads">
+          <h3>Recent Uploads</h3>
+          <ul class="upload-list">
+            <li class="upload-item">
+              <div class="upload-icon">
+                <i class="fas fa-image"></i>
+              </div>
+              <div class="upload-details">
+                <h4>document_scan.jpg</h4>
+                <p>Uploaded 2 hours ago • 2.4 MB</p>
+              </div>
+              <div class="upload-status status-completed">Completed</div>
+            </li>
+            <li class="upload-item">
+              <div class="upload-icon">
+                <i class="fas fa-video"></i>
+              </div>
+              <div class="upload-details">
+                <h4>security_footage.mp4</h4>
+                <p>Uploaded 1 day ago • 45.2 MB</p>
+              </div>
+              <div class="upload-status status-processing">Processing</div>
+            </li>
+            <li class="upload-item">
+              <div class="upload-icon">
+                <i class="fas fa-file-pdf"></i>
+              </div>
+              <div class="upload-details">
+                <h4>financial_report.pdf</h4>
+                <p>Uploaded 3 days ago • 5.1 MB</p>
+              </div>
+              <div class="upload-status status-completed">Completed</div>
+            </li>
+            <li class="upload-item">
+              <div class="upload-icon">
+                <i class="fas fa-image"></i>
+              </div>
+              <div class="upload-details">
+                <h4>id_card.png</h4>
+                <p>Uploaded 1 week ago • 1.2 MB</p>
+              </div>
+              <div class="upload-status status-failed">Failed</div>
+            </li>
+          </ul>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Mobile Navigation Toggle - Full Screen Version
+    document.addEventListener('DOMContentLoaded', function() {
+      const hamburger = document.querySelector('.hamburger');
+      const mobileNav = document.querySelector('.mobile-nav-full');
+      const closeMenu = document.querySelector('.close-menu');
+      const body = document.body;
+      const landingPage = document.getElementById('landing-page');
+      const uploadPage = document.getElementById('upload-page');
+      const tryNowBtn = document.getElementById('try-now-btn');
+      const backToHomeBtn = document.getElementById('back-to-home');
+      const browseBtn = document.getElementById('browse-btn');
+      const fileInput = document.getElementById('file-input');
+      const dropZone = document.getElementById('drop-zone');
+
+      // Open mobile navigation
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        mobileNav.classList.toggle('active');
+        body.classList.toggle('no-scroll');
+      });
+
+      // Close mobile navigation
+      closeMenu.addEventListener('click', function() {
+        hamburger.classList.remove('active');
+        mobileNav.classList.remove('active');
+        body.classList.remove('no-scroll');
+      });
+
+      // Close mobile nav when clicking on links
+      document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          mobileNav.classList.remove('active');
+          body.classList.remove('no-scroll');
+        });
+      });
+
+      // Try Now button functionality - Show upload page
+      if (tryNowBtn) {
+        tryNowBtn.addEventListener('click', function() {
+          landingPage.style.display = 'none';
+          uploadPage.style.display = 'block';
+        });
+      }
+
+      // Back to Home button functionality
+      if (backToHomeBtn) {
+        backToHomeBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          landingPage.style.display = 'block';
+          uploadPage.style.display = 'none';
+        });
+      }
+
+      // Browse files button
+      if (browseBtn) {
+        browseBtn.addEventListener('click', function() {
+          fileInput.click();
+        });
+      }
+
+      // File input change
+      if (fileInput) {
+        fileInput.addEventListener('change', function() {
+          if (this.files.length > 0) {
+            alert(`Selected ${this.files.length} file(s) for upload. Processing would start now.`);
+            // In a real app, you would handle the file upload here
+          }
+        });
+      }
+
+      // Drag and drop functionality
+      if (dropZone) {
+        // Prevent default drag behaviors
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+          dropZone.addEventListener(eventName, preventDefaults, false);
+          document.body.addEventListener(eventName, preventDefaults, false);
+        });
+
+        // Highlight drop zone when item is dragged over it
+        ['dragenter', 'dragover'].forEach(eventName => {
+          dropZone.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+          dropZone.addEventListener(eventName, unhighlight, false);
+        });
+
+        // Handle dropped files
+        dropZone.addEventListener('drop', handleDrop, false);
+
+        function preventDefaults(e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+
+        function highlight() {
+          dropZone.style.borderColor = '#2563eb';
+          dropZone.style.backgroundColor = '#f0f8ff';
+        }
+
+        function unhighlight() {
+          dropZone.style.borderColor = '#cbd5e1';
+          dropZone.style.backgroundColor = '';
+        }
+
+        function handleDrop(e) {
+          const dt = e.dataTransfer;
+          const files = dt.files;
+          
+          if (files.length > 0) {
+            alert(`Dropped ${files.length} file(s) for upload. Processing would start now.`);
+            // In a real app, you would handle the file upload here
+          }
+        }
+      }
+
+      // Login/Signup buttons functionality
+      const loginBtns = document.querySelectorAll('.login-btn');
+      
+      loginBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          alert('Login/Signup modal would open here!');
+        });
+      });
+
+      // Smooth scroll for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          if (targetId && targetId !== '#') {
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+              const headerHeight = document.querySelector('.navbar').offsetHeight;
+              const targetPosition = targetElement.offsetTop - headerHeight;
+              
+              window.scrollTo({
+                top: targetPosition,
+                behavior: 'smooth'
+              });
+            }
+          }
+        });
+      });
+
+      // Add scroll effect to header
+      window.addEventListener('scroll', function() {
+        const header = document.querySelector('.navbar');
+        if (window.scrollY > 100) {
+          header.style.backgroundColor = 'rgba(26, 26, 46, 0.95)';
+          header.style.backdropFilter = 'blur(10px)';
+        } else {
+          header.style.backgroundColor = '#1a1a2e';
+          header.style.backdropFilter = 'none';
+        }
+      });
+
+      // Handle window resize
+      window.addEventListener('resize', function() {
+        if (window.innerWidth > 768) {
+          hamburger.classList.remove('active');
+          mobileNav.classList.remove('active');
+          body.classList.remove('no-scroll');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
